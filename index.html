@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Mercado Vivo: plataforma inclusiva y en tiempo real para comprar productos frescos en mercados y ferias locales." />
+  <title>Mercado Vivo | Compras frescas para todos</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Enlace de salto para accesibilidad por teclado -->
+  <a href="#contenido-principal" class="skip-link">Ir al contenido principal</a>
+
+  <!-- Cabecera consistente en toda la aplicación -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🥬</span>
+        <div>
+          <h1 class="brand-title">Mercado Vivo</h1>
+          <p class="brand-subtitle">Productos frescos, a tu ritmo</p>
+        </div>
+      </div>
+
+      <!-- Indicador persistente del estado del carrito (Visibilidad del estado del sistema) -->
+      <button id="btn-abrir-carrito" class="cart-pill" type="button" aria-label="Ver carrito de compras">
+        <span aria-hidden="true">🛒</span>
+        <span>Mi compra: <strong id="header-cart-count">0</strong></span>
+        <span class="cart-divider" aria-hidden="true">|</span>
+        <strong id="header-cart-total">$0.00</strong>
+      </button>
+    </div>
+
+    <!-- Navegación principal por segmento (Descubribilidad + Consistencia) -->
+    <nav class="segment-nav" aria-label="Seleccionar modo de experiencia">
+      <div class="container segment-tabs" role="tablist">
+        <button
+          id="tab-trabajadores"
+          class="segment-tab active"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-trabajadores"
+          data-segment="trabajadores"
+          type="button"
+        >
+          <span class="tab-icon" aria-hidden="true">⚡</span>
+          <span class="tab-text">
+            <strong>Compra Rápida</strong>
+            <small>Trabajadores sin tiempo</small>
+          </span>
+        </button>
+
+        <button
+          id="tab-ferias"
+          class="segment-tab"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-ferias"
+          data-segment="ferias"
+          type="button"
+        >
+          <span class="tab-icon" aria-hidden="true">🎪</span>
+          <span class="tab-text">
+            <strong>Visitar Ferias</strong>
+            <small>Normas y puestos locales</small>
+          </span>
+        </button>
+
+        <button
+          id="tab-adultos"
+          class="segment-tab"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-adultos"
+          data-segment="adultos"
+          type="button"
+        >
+          <span class="tab-icon" aria-hidden="true">🤝</span>
+          <span class="tab-text">
+            <strong>Modo Fácil</strong>
+            <small>Adultos mayores</small>
+          </span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido-principal" class="container main-content">
+    <!-- =========================================================
+         PANTALLA 1: TRABAJADORES CON POCO TIEMPO LIBRE
+         ========================================================= -->
+    <section
+      id="panel-trabajadores"
+      class="segment-panel active"
+      role="tabpanel"
+      aria-labelledby="tab-trabajadores"
+    >
+      <div class="panel-header">
+        <div>
+          <span class="badge badge-live">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            En tiempo real
+          </span>
+          <h2>Puestos disponibles ahora mismo</h2>
+          <p class="panel-desc">
+            Consulta disponibilidad y tiempo de espera actualizado al instante. Reserva en 2 clics y recoge sin hacer fila.
+          </p>
+        </div>
+
+        <!-- Visibilidad del estado del sistema (última actualización en vivo) -->
+        <div class="live-status-box" aria-live="polite">
+          <p>Última actualización: <strong id="ultima-actualizacion">Hace unos segundos</strong></p>
+          <button id="btn-refrescar-live" class="btn btn-outline btn-sm" type="button">
+            🔄 Actualizar datos
+          </button>
+        </div>
+      </div>
+
+      <!-- Clasificación múltiple: categoría + tiempo de espera + búsqueda -->
+      <div class="filters-bar" aria-label="Filtros rápidos de puestos">
+        <div class="filter-group">
+          <label for="filtro-categoria-trab">Categoría</label>
+          <select id="filtro-categoria-trab">
+            <option value="todas">Todas las categorías</option>
+            <option value="verduras">Verduras</option>
+            <option value="frutas">Frutas</option>
+            <option value="lacteos">Lácteos y huevos</option>
+            <option value="proteinas">Carnes y pescados</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filtro-espera-trab">Tiempo de espera</label>
+          <select id="filtro-espera-trab">
+            <option value="todos">Cualquier espera</option>
+            <option value="rapido">Sin fila (0 - 3 min)</option>
+            <option value="medio">Espera corta (hasta 8 min)</option>
+          </select>
+        </div>
+
+        <div class="filter-group filter-search">
+          <label for="buscar-trab">Buscar ingrediente o puesto</label>
+          <input
+            id="buscar-trab"
+            type="search"
+            placeholder="Ej. palta, tomate, queso..."
+            autocomplete="off"
+          />
+        </div>
+      </div>
+
+      <!-- Layout con listado de puestos y fase de compra rápida integrada -->
+      <div class="express-layout">
+        <div>
+          <div id="lista-puestos-trabajadores" class="cards-grid" aria-live="polite">
+            <!-- Renderizado dinámico desde script.js -->
+          </div>
+        </div>
+
+        <!-- Fase de compra rápida (Trabajadores) -->
+        <aside class="checkout-box" aria-label="Compra rápida para recoger">
+          <h3>⚡ Tu pedido Express</h3>
+          <p class="muted-text">Retiro prioritario en la zona de entrega rápida.</p>
+
+          <ul id="resumen-express-lista" class="mini-cart-list">
+            <li class="empty-msg">Agrega ingredientes frescos para comenzar.</li>
+          </ul>
+
+          <div class="checkout-total-row">
+            <span>Total estimado:</span>
+            <strong id="resumen-express-total">$0.00</strong>
+          </div>
+
+          <div class="form-field">
+            <label for="hora-retiro">¿En cuánto tiempo pasas a retirar?</label>
+            <select id="hora-retiro">
+              <option value="En 15 minutos">En 15 minutos (Express)</option>
+              <option value="En 30 minutos">En 30 minutos</option>
+              <option value="Hoy a las 18:00">Al salir del trabajo (18:00)</option>
+              <option value="Hoy a las 19:30">Hoy a las 19:30</option>
+            </select>
+          </div>
+
+          <button
+            id="btn-comprar-express"
+            class="btn btn-primary btn-block"
+            type="button"
+            disabled
+          >
+            Confirmar compra express
+          </button>
+          <p class="helper-note">No se realiza ningún cobro hasta confirmar en el siguiente paso.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PANTALLA 2: PERSONAS QUE QUIEREN IR A FERIAS
+         ========================================================= -->
+    <section
+      id="panel-ferias"
+      class="segment-panel"
+      role="tabpanel"
+      aria-labelledby="tab-ferias"
+      hidden
+    >
+      <!-- Banner principal con botón altamente visible de Restricciones y Normas -->
+      <div class="fair-hero">
+        <div class="fair-hero-text">
+          <span class="badge badge-fair">Experiencia Presencial</span>
+          <h2>Planifica tu visita a la feria local</h2>
+          <p>
+            Descubre productores artesanales, reserva tus productos favoritos y revisa las normas antes de salir de casa.
+          </p>
+        </div>
+
+        <!-- BOTÓN RESALTADO DE RESTRICCIONES Y NORMAS (Requisito clave + Descubribilidad) -->
+        <div class="fair-rules-cta">
+          <button id="btn-abrir-normas" class="btn btn-highlight-rules" type="button">
+            <span class="rules-icon" aria-hidden="true">📋</span>
+            <span>
+              <strong>Ver Restricciones y Normas de la Feria</strong>
+              <small>Aforo, mascotas, horarios, pagos y reciclaje</small>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Clasificación múltiple: por feria, día y tipo de producto -->
+      <div class="filters-bar" aria-label="Filtros de ferias">
+        <div class="filter-group">
+          <label for="filtro-feria-lugar">Elegir feria</label>
+          <select id="filtro-feria-lugar">
+            <option value="todas">Todas las ferias activas</option>
+            <option value="Feria Orgánica Central">Feria Orgánica Central (Sábados)</option>
+            <option value="Feria Agroecológica del Parque">Feria Agroecológica del Parque (Domingos)</option>
+            <option value="Feria del Productor Urbano">Feria del Productor Urbano (Miércoles)</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filtro-feria-tipo">Tipo de producto</label>
+          <select id="filtro-feria-tipo">
+            <option value="todos">Todos los rubros</option>
+            <option value="organico">Orgánico certificado</option>
+            <option value="artesanal">Artesanal / Panadería</option>
+            <option value="cosecha">Cosecha directa</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="express-layout">
+        <div>
+          <div id="lista-ferias" class="cards-grid" aria-live="polite">
+            <!-- Renderizado dinámico desde script.js -->
+          </div>
+        </div>
+
+        <!-- Fase de compra / reserva presencial en feria -->
+        <aside class="checkout-box" aria-label="Reserva para visita a la feria">
+          <h3>🎪 Tu lista para la feria</h3>
+          <p class="muted-text">Asegura el stock con los productores y retira durante tu recorrido.</p>
+
+          <ul id="resumen-feria-lista" class="mini-cart-list">
+            <li class="empty-msg">Aún no reservaste productos para la feria.</li>
+          </ul>
+
+          <div class="checkout-total-row">
+            <span>Total a pagar en feria:</span>
+            <strong id="resumen-feria-total">$0.00</strong>
+          </div>
+
+          <div class="form-field checkbox-field">
+            <input type="checkbox" id="check-lei-normas" />
+            <label for="check-lei-normas">
+              Confirmo que revisé las <strong>normas y restricciones</strong> de la feria.
+            </label>
+          </div>
+
+          <button
+            id="btn-comprar-feria"
+            class="btn btn-primary btn-block"
+            type="button"
+            disabled
+          >
+            Reservar para mi visita
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PANTALLA 3: ADULTOS MAYORES (MINIMALISTA E INCLUSIVO)
+         ========================================================= -->
+    <section
+      id="panel-adultos"
+      class="segment-panel senior-mode"
+      role="tabpanel"
+      aria-labelledby="tab-adultos"
+      hidden
+    >
+      <!-- Controles de accesibilidad inmediata (Considerar la situación del usuario) -->
+      <div class="senior-topbar">
+        <div>
+          <h2>Compra Fácil Paso a Paso</h2>
+          <p class="senior-lead">Botones grandes, letras claras y ayuda en todo momento.</p>
+        </div>
+
+        <div class="font-controls" aria-label="Ajustar tamaño de letra">
+          <span>Tamaño de letra:</span>
+          <button id="btn-font-normal" class="btn btn-senior-outline active" type="button">A Normal</button>
+          <button id="btn-font-grande" class="btn btn-senior-outline" type="button">A+ Grande</button>
+        </div>
+      </div>
+
+      <!-- Indicador claro de progreso (Visibilidad del estado del sistema + Simplicidad) -->
+      <ol class="senior-steps" aria-label="Pasos para comprar">
+        <li id="step-ind-1" class="senior-step active">
+          <span class="step-num">1</span>
+          <span>Elegir productos</span>
+        </li>
+        <li id="step-ind-2" class="senior-step">
+          <span class="step-num">2</span>
+          <span>Revisar pedido</span>
+        </li>
+        <li id="step-ind-3" class="senior-step">
+          <span class="step-num">3</span>
+          <span>Elegir entrega</span>
+        </li>
+      </ol>
+
+      <!-- PASO 1: Selección minimalista de productos básicos -->
+      <div id="senior-paso-1" class="senior-step-panel active">
+        <h3>Paso 1: Toque el botón verde para agregar lo que necesita</h3>
+        <div id="lista-adultos" class="senior-grid">
+          <!-- Renderizado dinámico desde script.js -->
+        </div>
+
+        <div class="senior-actions-bar">
+          <div class="senior-summary-inline">
+            Productos elegidos: <strong id="senior-count-inline">0</strong> — Total: <strong id="senior-total-inline">$0.00</strong>
+          </div>
+          <button id="btn-senior-ir-paso-2" class="btn btn-senior-primary" type="button" disabled>
+            Continuar al Paso 2 ➔
+          </button>
+        </div>
+      </div>
+
+      <!-- PASO 2: Revisión clara y sin distracciones (Prevención de errores) -->
+      <div id="senior-paso-2" class="senior-step-panel" hidden>
+        <h3>Paso 2: Revise su lista antes de continuar</h3>
+        <div id="senior-revision-lista" class="senior-review-list">
+          <!-- Renderizado dinámico -->
+        </div>
+
+        <div class="senior-total-box">
+          <span>Total a pagar:</span>
+          <strong id="senior-total-paso2">$0.00</strong>
+        </div>
+
+        <div class="senior-actions-bar">
+          <button id="btn-senior-volver-1" class="btn btn-senior-secondary" type="button">
+            ⬅ Volver a elegir
+          </button>
+          <button id="btn-senior-ir-paso-3" class="btn btn-senior-primary" type="button">
+            Todo está bien, seguir al Paso 3 ➔
+          </button>
+        </div>
+      </div>
+
+      <!-- PASO 3: Entrega sencilla + confirmación segura -->
+      <div id="senior-paso-3" class="senior-step-panel" hidden>
+        <h3>Paso 3: ¿Cómo prefiere recibir su compra?</h3>
+
+        <div class="senior-delivery-options" role="radiogroup" aria-label="Tipo de entrega">
+          <label class="senior-radio-card">
+            <input type="radio" name="entrega-adulto" value="Envío a mi domicilio (Pago contra entrega)" checked />
+            <span class="radio-icon" aria-hidden="true">🏠</span>
+            <span>
+              <strong>Llevar a mi casa</strong>
+              <small>Paga en efectivo o tarjeta cuando llegue el repartidor.</small>
+            </span>
+          </label>
+
+          <label class="senior-radio-card">
+            <input type="radio" name="entrega-adulto" value="Retiro asistido en entrada del mercado" />
+            <span class="radio-icon" aria-hidden="true">🛍️</span>
+            <span>
+              <strong>Retirar en la entrada</strong>
+              <small>Un asistente le entrega su bolsa sin tener que caminar por el mercado.</small>
+            </span>
+          </label>
+        </div>
+
+        <div class="senior-help-box">
+          <p><strong>¿Necesita ayuda con su pedido?</strong></p>
+          <p>Puede llamarnos sin costo al <strong>0800-123-456</strong> y lo hacemos por usted.</p>
+        </div>
+
+        <div class="senior-actions-bar">
+          <button id="btn-senior-volver-2" class="btn btn-senior-secondary" type="button">
+            ⬅ Volver a revisar
+          </button>
+          <button id="btn-senior-confirmar" class="btn btn-senior-primary" type="button">
+            ✔ Confirmar mi pedido
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       MODAL 1: RESTRICCIONES Y NORMAS DE LA FERIA
+       ========================================================= -->
+  <div id="modal-normas" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-normas" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="titulo-modal-normas">📋 Restricciones y Normas de la Feria</h3>
+        <button class="modal-close" data-close-modal="modal-normas" aria-label="Cerrar normas" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-intro">Para disfrutar de una experiencia segura, limpia y ordenada, ten en cuenta estas reglas oficiales:</p>
+        <ul class="rules-list">
+          <li><strong>♻️ Cero plástico de un solo uso:</strong> Es obligatorio traer bolsas reutilizables o carrito propio.</li>
+          <li><strong>🐾 Mascotas permitidas con correa:</strong> Pueden ingresar perros con correa corta; no se permite acercarlos a mesas de alimentos abiertos.</li>
+          <li><strong>⏰ Horario y aforo controlado:</strong> Ingreso de 08:00 a 15:00. Si el aforo supera el 85%, el ingreso será por turnos de 10 minutos.</li>
+          <li><strong>💳 Medios de pago:</strong> Todos los puestos aceptan billeteras digitales y efectivo; el 70% acepta tarjeta.</li>
+          <li><strong>🚲 Movilidad interna:</strong> Bicicletas y scooters deben quedar en el estacionamiento gratuito de la puerta principal (prohibido circular montado).</li>
+          <li><strong>🧼 Higiene alimentaria:</strong> No manipular directamente frutas o panificados sin utilizar las pinzas disponibles en cada puesto.</li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-aceptar-normas" class="btn btn-primary" type="button">Entendido, acepto las normas</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: CARRITO GLOBAL Y PREVENCIÓN DE ERRORES
+       ========================================================= -->
+  <div id="modal-carrito" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-carrito" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="titulo-modal-carrito">🛒 Resumen de tu compra</h3>
+        <button class="modal-close" data-close-modal="modal-carrito" aria-label="Cerrar carrito" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <ul id="modal-carrito-lista" class="mini-cart-list"></ul>
+        <div class="checkout-total-row">
+          <span>Total:</span>
+          <strong id="modal-carrito-total">$0.00</strong>
+        </div>
+      </div>
+      <div class="modal-footer modal-footer-between">
+        <button id="btn-vaciar-carrito" class="btn btn-danger-outline" type="button">Vaciar lista</button>
+        <button class="btn btn-primary" data-close-modal="modal-carrito" type="button">Seguir comprando</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: CONFIRMACIÓN SEGURA DE COMPRA (PREVENCIÓN DE ERRORES)
+       ========================================================= -->
+  <div id="modal-confirmacion" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-confirm" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="titulo-modal-confirm">✅ Confirmar tu pedido</h3>
+        <button class="modal-close" data-close-modal="modal-confirmacion" aria-label="Cancelar" type="button">✕</button>
+      </div>
+      <div class="modal-body" id="confirmacion-detalle">
+        <!-- Se llena dinámicamente -->
+      </div>
+      <div class="modal-footer modal-footer-between">
+        <button class="btn btn-outline" data-close-modal="modal-confirmacion" type="button">Cancelar y volver</button>
+        <button id="btn-finalizar-compra-definitivo" class="btn btn-primary" type="button">Sí, confirmar pedido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificación Toast accesible (Visibilidad del estado del sistema) -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Mercado Vivo</strong> — Plataforma diseñada con arquitectura de información, usabilidad y diseño inclusivo.</p>
+    </div>
+  </footer>
+</body>
+</html>
